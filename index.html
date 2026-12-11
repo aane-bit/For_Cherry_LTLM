@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Cherry — Let Them, Let Me</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+          },
+          colors: {
+            cream: '#FAF6F0',
+            sand: '#F2EAE0',
+            sage: {
+              50: '#F4F7F4',
+              100: '#E3EBE3',
+              200: '#C5D6C6',
+              500: '#648368',
+              700: '#425B46',
+              800: '#344937',
+            },
+            terracotta: {
+              50: '#FDF6F3',
+              100: '#F9E6DE',
+              400: '#D47B5E',
+              500: '#C26649',
+              600: '#A65136',
+            },
+            ink: '#2C2825',
+            muted: '#6E665F',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FAF6F0;
+      color: #2C2825;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(212, 123, 94, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 88% 28%, rgba(100, 131, 104, 0.11) 0%, transparent 50%),
+        radial-gradient(circle at 48% 88%, rgba(212, 175, 110, 0.09) 0%, transparent 55%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient floating bokeh orbs */
+    @keyframes floatBokeh {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.45; }
+      33% { transform: translate3d(18px, -24px, 0) scale(1.08); opacity: 0.7; }
+      66% { transform: translate3d(-14px, -12px, 0) scale(0.95); opacity: 0.5; }
+    }
+
+    @keyframes swayBotanical {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50% { transform: rotate(2.5deg) translateY(-4px); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) rotate(22deg); }
+      100% { transform: translateX(260%) rotate(22deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(194, 102, 73, 0.25); }
+      50% { box-shadow: 0 0 0 10px rgba(194, 102, 73, 0); }
+    }
+
+    .bokeh-orb {
+      animation: floatBokeh 14s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .bokeh-orb-slow {
+      animation: floatBokeh 19s ease-in-out infinite reverse;
+      pointer-events: none;
+    }
+    .botanical-sway {
+      transform-origin: bottom center;
+      animation: swayBotanical 7s ease-in-out infinite;
+    }
+
+    /* Hide scrollbar for horizontal filter pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Page transition */
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(12px) scale(0.995); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .page-view {
+      animation: pageEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 3D Flip Card Styling */
+    .perspective {
+      perspective: 1100px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Dissolve Animation for Worry Box */
+    @keyframes dissolveAway {
+      0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); }
+      55% { opacity: 0.5; transform: translateY(-12px) scale(0.985); filter: blur(2.5px); }
+      100% { opacity: 0; transform: translateY(-28px) scale(0.94); filter: blur(8px); }
+    }
+    .dissolving {
+      animation: dissolveAway 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    /* Slip Draw Animation */
+    @keyframes slipPop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .slip-animate {
+      animation: slipPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scalloped Ticket / Permission Slip Card */
+    .ticket-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 246, 240, 0.92) 100%);
+      border: 1px solid rgba(194, 102, 73, 0.22);
+      box-shadow: 0 18px 40px -15px rgba(44, 40, 37, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .ticket-notch-left, .ticket-notch-right {
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      background-color: #FAF6F0;
+      border: 1px solid rgba(194, 102, 73, 0.2);
+      border-radius: 9999px;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+    .ticket-notch-left { left: -12px; }
+    .ticket-notch-right { right: -12px; }
+
+    /* Polaroid Frame with Washi Tape & Foil Border */
+    .polaroid-frame {
+      position: relative;
+      background: #FFFFFF;
+      padding: 12px 12px 28px 12px;
+      border-radius: 10px;
+      box-shadow: 0 22px 45px -15px rgba(44, 40, 37, 0.18), 0 4px 12px -2px rgba(44, 40, 37, 0.06);
+      border: 1px solid rgba(212, 175, 110, 0.28);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 96px;
+      height: 24px;
+      background: linear-gradient(90deg, rgba(212, 123, 94, 0.32), rgba(226, 168, 138, 0.42), rgba(212, 123, 94, 0.32));
+      backdrop-filter: blur(2px);
+      border-left: 1px dashed rgba(255,255,255,0.6);
+      border-right: 1px dashed rgba(255,255,255,0.6);
+      box-shadow: 0 2px 6px rgba(44, 40, 37, 0.06);
+      z-index: 10;
+    }
+    .shimmer-overlay {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .shimmer-overlay::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: 0;
+      width: 35%;
+      height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+      animation: shimmerSweep 6.5s ease-in-out infinite;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      background: radial-gradient(circle at 32% 30%, #DC8567 0%, #C26649 55%, #9B4930 100%);
+      box-shadow:
+        0 8px 18px -4px rgba(166, 81, 54, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.38),
+        inset 0 -3px 6px rgba(72, 28, 15, 0.4);
+      animation: pulseGlow 3.6s infinite;
+    }
+
+    /* Mobile bottom safe-area spacing */
+    .mobile-bottom-nav {
+      padding-bottom: max(0.55rem, env(safe-area-inset-bottom));
+    }
+    .main-bottom-clearance {
+      padding-bottom: calc(6.25rem + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 768px) {
+      .main-bottom-clearance {
+        padding-bottom: 4.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta-100 selection:text-terracotta-600 relative">
+
+  <!-- Interactive Particle Celebration Canvas -->
+  <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Ambient Floating Bokeh Orbs -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+    <div class="bokeh-orb absolute -top-12 -left-12 w-72 h-72 rounded-full bg-terracotta-400/10 blur-3xl"></div>
+    <div class="bokeh-orb-slow absolute top-1/3 -right-16 w-80 h-80 rounded-full bg-sage-500/12 blur-3xl"></div>
+    <div class="bokeh-orb absolute bottom-20 left-1/4 w-64 h-64 rounded-full bg-amber-300/15 blur-3xl"></div>
+  </div>
+
+  <!-- Top Brand Header + Desktop/Tablet 4-Page Navigation -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-cream/90 border-b border-stone-200/70">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <button onclick="navigateTo('peace')" class="text-left font-serif text-lg sm:text-xl font-medium tracking-tight text-ink flex items-center gap-2.5 shrink-0 group">
+        <span class="relative w-7 h-7 rounded-full bg-gradient-to-br from-terracotta-400/25 to-sage-500/20 border border-terracotta-400/30 flex items-center justify-center text-terracotta-500 group-hover:scale-105 transition-transform">
+          <!-- Crescent Moon & Star SVG -->
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            <path d="M19 3v4"/><path d="M21 5h-4"/>
+          </svg>
+        </span>
+        <span>For Cherry</span>
+      </button>
+
+      <!-- Mobile current page badge -->
+      <span id="mobilePageBadge" class="md:hidden text-[11px] font-semibold uppercase tracking-wider text-terracotta-600 bg-terracotta-50/90 border border-terracotta-400/25 px-3 py-1 rounded-full shadow-xs">
+        Today's Peace
+      </span>
+
+      <!-- Desktop / Tablet 4-Page Navigation Bar -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-white/80 border border-stone-200/80 p-1 rounded-full shadow-xs">
+        <button data-nav="peace" onclick="navigateTo('peace')" class="nav-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all">
+          Today's Peace
+        </button>
+        <button data-nav="letthem" onclick="navigateTo('letthem')" class="nav-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all">
+          Let Them / Let Me
+        </button>
+        <button data-nav="worrybox" onclick="navigateTo('worrybox')" class="nav-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all">
+          Worry Box
+        </button>
+        <button data-nav="letter" onclick="navigateTo('letter')" class="nav-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all">
+          For You
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Single-Page Viewport -->
+  <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-11 main-bottom-clearance">
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: TODAY'S PEACE                                     -->
+    <!-- ========================================================= -->
+    <section id="page-peace" class="page-view space-y-6 sm:space-y-9">
+      <!-- Hero Welcome -->
+      <div class="text-center max-w-2xl mx-auto space-y-3 pt-1">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-stone-200/80 text-xs font-medium text-sage-700 shadow-xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-sage-500 animate-pulse"></span>
+          Inspired by <em>The Let Them Theory</em>
+        </div>
+
+        <h1 class="font-serif text-[2rem] sm:text-5xl font-medium tracking-tight leading-[1.15] text-ink px-1">
+          Hey Cherry, you don’t have to carry <span class="italic text-terracotta-500">everyone else's weight</span> today.
+        </h1>
+
+        <p class="text-sm sm:text-base text-muted leading-relaxed max-w-xl mx-auto px-1">
+          Raising two kids, navigating messy relationships, and holding life together takes quiet strength. Here is a gentle space to set down what you can’t control—and reclaim your peace.
+        </p>
+
+        <!-- Ornamental Botanical Divider -->
+        <div class="flex items-center justify-center gap-3 pt-1 text-sage-500/70" aria-hidden="true">
+          <span class="h-px w-12 bg-gradient-to-r from-transparent to-sage-500/35"></span>
+          <svg class="w-5 h-5 botanical-sway" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22v-9"/>
+            <path d="M12 13c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6Z"/>
+            <path d="M12 16c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6Z"/>
+          </svg>
+          <span class="h-px w-12 bg-gradient-to-l from-transparent to-sage-500/35"></span>
+        </div>
+      </div>
+
+      <!-- Zero-Guilt Permission Slip Jar -->
+      <div class="ticket-card rounded-3xl p-5 sm:p-8 overflow-hidden">
+        <!-- Ticket Side Notches -->
+        <div class="ticket-notch-left hidden sm:block" aria-hidden="true"></div>
+        <div class="ticket-notch-right hidden sm:block" aria-hidden="true"></div>
+
+        <!-- Subtle Botanical Corner Watermark -->
+        <svg class="absolute -bottom-4 -right-4 w-28 h-28 text-sage-500/10 pointer-events-none" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+          <path d="M50 95 C50 60 20 45 10 20 C35 20 50 40 50 65 C50 40 65 20 90 20 C80 45 50 60 50 95 Z"/>
+        </svg>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-dashed border-stone-200">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-terracotta-500 flex items-center gap-1.5">
+              <span>✦</span> Today's Permission Slip
+            </p>
+            <h2 class="font-serif text-xl sm:text-2xl font-medium mt-0.5 text-ink">One thing you are allowed to drop right now</h2>
+          </div>
+          <span id="claimedCountBadge" class="self-start sm:self-center text-xs font-medium text-sage-700 bg-sage-50 border border-sage-200/80 px-3 py-1 rounded-full">
+            0 graces claimed today
+          </span>
+        </div>
+
+        <div id="permissionSlipBox" class="relative my-5 sm:my-6 p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-cream/90 to-white border border-terracotta-400/20 text-center space-y-2.5 slip-animate shadow-inner">
+          <p id="slipCategory" class="text-[11px] uppercase tracking-widest font-semibold text-sage-700">Zero-Guilt Reminder</p>
+          <p id="slipText" class="font-serif text-lg sm:text-2xl text-ink leading-snug">
+            “I am allowed to leave the dishes in the sink tonight and choose rest over perfection.”
+          </p>
+          <p id="slipSubtext" class="text-xs sm:text-sm text-muted max-w-lg mx-auto leading-relaxed">
+            Your kids need a rested, peaceful mama far more than a spotless kitchen.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 relative z-10">
+          <button id="claimSlipBtn" onclick="claimPermissionSlip(event)" class="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-full bg-gradient-to-r from-sage-700 to-sage-800 hover:from-sage-800 hover:to-sage-800 active:scale-[0.98] text-white text-sm font-medium transition-all shadow-sm flex items-center justify-center gap-2">
+            <span>✓</span>
+            <span id="claimBtnLabel">I Accept This Permission</span>
+          </button>
+          <button onclick="drawNewSlip(event)" class="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-full bg-white hover:bg-sand/70 active:scale-[0.98] border border-stone-200 text-ink text-sm font-medium transition-all flex items-center justify-center gap-2">
+            <span>↻</span>
+            <span>Draw Another Slip</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Gentle Heart Check-In -->
+      <div class="bg-white/80 backdrop-blur-xs border border-stone-200/80 rounded-3xl p-5 sm:p-8 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-sage-700">Gentle Check-In</p>
+            <h2 class="font-serif text-lg sm:text-xl font-medium">How is your heart feeling today?</h2>
+          </div>
+          <span class="text-xs text-muted">Tap what resonates right now</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+          <button onclick="selectMood('overwhelmed', this, event)" class="mood-btn text-left p-4 rounded-2xl border border-stone-200/80 bg-cream/60 hover:bg-white hover:border-terracotta-400 active:scale-[0.99] transition-all">
+            <div class="text-lg mb-1">🌊</div>
+            <div class="font-medium text-sm text-ink">Carrying too much</div>
+            <div class="text-xs text-muted mt-0.5">Bills, kids, or life feels heavy</div>
+          </button>
+
+          <button onclick="selectMood('confused', this, event)" class="mood-btn text-left p-4 rounded-2xl border border-stone-200/80 bg-cream/60 hover:bg-white hover:border-sage-500 active:scale-[0.99] transition-all">
+            <div class="text-lg mb-1">🌫️</div>
+            <div class="font-medium text-sm text-ink">Tired of mixed signals</div>
+            <div class="text-xs text-muted mt-0.5">Hot-and-cold effort from people</div>
+          </button>
+
+          <button onclick="selectMood('proud', this, event)" class="mood-btn text-left p-4 rounded-2xl border border-stone-200/80 bg-cream/60 hover:bg-white hover:border-amber-500 active:scale-[0.99] transition-all">
+            <div class="text-lg mb-1">🌱</div>
+            <div class="font-medium text-sm text-ink">Need a strength boost</div>
+            <div class="text-xs text-muted mt-0.5">Remind me how far I’ve come</div>
+          </button>
+        </div>
+
+        <div id="moodResponse" class="hidden p-4 sm:p-5 rounded-2xl bg-sage-50/90 border border-sage-200/80 text-sm text-ink leading-relaxed"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: LET THEM / LET ME                                 -->
+    <!-- ========================================================= -->
+    <section id="page-letthem" class="page-view hidden space-y-5 sm:space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <p class="text-[11px] font-semibold uppercase tracking-widest text-terracotta-500">The Core Mindset Shift</p>
+        <h1 class="font-serif text-2xl sm:text-4xl font-medium text-ink">Let Them. <span class="italic text-sage-700">Let Me.</span></h1>
+        <p class="text-xs sm:text-base text-muted leading-relaxed">
+          You cannot force anyone to show up, be consistent, or appreciate what you do. Tap any card to turn frustration into your own peace.
+        </p>
+      </div>
+
+      <!-- Horizontal Scrollable Category Filter Pills on Mobile -->
+      <div class="flex sm:flex-wrap sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <button onclick="filterCards('all', this)" class="filter-btn shrink-0 active-filter px-4 py-2 rounded-full text-xs font-medium bg-ink text-white transition-all">
+          All Reflections
+        </button>
+        <button onclick="filterCards('people', this)" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white border border-stone-200 text-muted hover:text-ink transition-all">
+          People & Effort
+        </button>
+        <button onclick="filterCards('love', this)" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white border border-stone-200 text-muted hover:text-ink transition-all">
+          Love & Mixed Signals
+        </button>
+        <button onclick="filterCards('motherhood', this)" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white border border-stone-200 text-muted hover:text-ink transition-all">
+          Motherhood & Guilt
+        </button>
+      </div>
+
+      <!-- Interactive Flip Cards Grid -->
+      <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: WORRY BOX & POCKET TRUTHS                         -->
+    <!-- ========================================================= -->
+    <section id="page-worrybox" class="page-view hidden space-y-6 sm:space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <p class="text-[11px] font-semibold uppercase tracking-widest text-terracotta-500">Emotional Release</p>
+        <h1 class="font-serif text-2xl sm:text-4xl font-medium text-ink">Set Down What’s Heavy</h1>
+        <p class="text-xs sm:text-base text-muted leading-relaxed">
+          Type out whatever is weighing on your chest—nothing is saved or sent anywhere. Watch it dissolve into a reminder you can keep.
+        </p>
+      </div>
+
+      <!-- Write & Release Worry Box -->
+      <div class="bg-gradient-to-br from-sand/90 to-cream/90 border border-stone-200/80 rounded-3xl p-5 sm:p-8 shadow-xs space-y-5 relative overflow-hidden">
+        <!-- Decorative Wind Swirl SVG -->
+        <svg class="absolute top-4 right-5 w-16 h-16 text-terracotta-400/15 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M10 24h32a6 6 0 1 0-6-6"/>
+          <path d="M6 34h42a7 7 0 1 1-7 7"/>
+          <path d="M16 44h18a5 5 0 1 1-5 5"/>
+        </svg>
+
+        <div id="worryInputArea" class="space-y-4 relative z-10">
+          <textarea
+            id="worryText"
+            rows="4"
+            placeholder="Write what's hurting or stressing you out right now... (e.g., 'I'm tired of carrying everything alone' or 'I'm tired of wondering where I stand')"
+            class="w-full rounded-2xl bg-white/95 border border-stone-200/90 p-4 text-base text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta-400/40 resize-none transition-all"
+          ></textarea>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="text-xs text-muted flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span>
+              100% private — vanishes completely when released.
+            </span>
+            <button
+              id="releaseBtn"
+              onclick="releaseWorry(event)"
+              class="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-full bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-600 active:scale-[0.98] text-white text-sm font-medium transition-all shadow-sm flex items-center justify-center gap-2"
+            >
+              <span>Let It Go</span>
+              <span>🍃</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Post-release Affirmation -->
+        <div id="releasedConfirmation" class="hidden text-center py-6 space-y-4 relative z-10">
+          <div class="w-12 h-12 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center mx-auto text-xl shadow-xs">
+            ✨
+          </div>
+          <h3 class="font-serif text-xl sm:text-2xl font-medium text-ink">You don’t have to hold that anymore.</h3>
+          <p id="releasedMessage" class="text-sm sm:text-base text-muted max-w-md mx-auto leading-relaxed">
+            Let them do what they want. Let me protect my peace, love my two kids, and keep moving forward one day at a time.
+          </p>
+          <button onclick="resetWorryBox()" class="min-h-[44px] px-5 py-2.5 rounded-full bg-white border border-stone-200 text-sm font-medium text-terracotta-600 hover:bg-terracotta-50 transition-colors">
+            Release another thought →
+          </button>
+        </div>
+      </div>
+
+      <!-- Pocket Truths Deck -->
+      <div class="bg-white/95 border border-stone-200/80 rounded-3xl p-5 sm:p-8 shadow-xs text-center space-y-5 relative overflow-hidden">
+        <div class="space-y-1">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-sage-700">Pocket Truths</p>
+          <h2 class="font-serif text-xl sm:text-2xl font-medium">A reminder for whenever you doubt yourself</h2>
+        </div>
+
+        <div id="truthCard" class="p-6 sm:p-7 rounded-2xl bg-gradient-to-b from-cream/90 to-sand/40 border border-stone-200/70 max-w-xl mx-auto transition-all duration-300">
+          <p id="truthQuote" class="font-serif text-lg sm:text-2xl italic text-ink leading-relaxed">
+            “If someone wants to be in your life, they will make the effort. When they don’t, let them—and believe what their actions are showing you.”
+          </p>
+        </div>
+
+        <button onclick="nextTruth(event)" class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-sage-50 hover:bg-sage-100 active:scale-[0.98] text-sage-800 text-sm font-medium transition-colors border border-sage-200/70">
+          <span>Draw another reminder</span>
+          <span>↻</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 4: FOR YOU (PHOTO KEEPSAKE & PERSONAL LETTER)        -->
+    <!-- ========================================================= -->
+    <section id="page-letter" class="page-view hidden space-y-6">
+      <div class="bg-white/95 border border-stone-200/90 rounded-3xl p-5 sm:p-10 shadow-sm relative overflow-hidden">
+        <!-- Corner Botanical Flourish -->
+        <svg class="absolute top-0 right-0 w-36 h-36 text-terracotta-400/10 pointer-events-none" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M115 5 C80 25 65 55 55 110"/>
+          <path d="M88 26 C72 22 65 32 74 42"/>
+          <path d="M74 52 C58 48 52 60 62 70"/>
+          <path d="M98 16 C104 32 94 42 84 34"/>
+        </svg>
+
+        <!-- Header -->
+        <div class="pb-4 border-b border-stone-200/70 relative z-10">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-terracotta-500">A Letter From Your Corner</p>
+          <h1 class="font-serif text-2xl sm:text-3xl font-medium mt-1">Dear Cherry,</h1>
+        </div>
+
+        <!-- Photo Keepsake + Letter Grid -->
+        <div class="pt-6 grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 items-start relative z-10">
+
+          <!-- Photo Keepsake Polaroid Frame with Washi Tape & Foil Shimmer -->
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="w-full max-w-[270px] sm:max-w-[290px] polaroid-frame transform -rotate-1 hover:rotate-0">
+              <div class="washi-tape" aria-hidden="true"></div>
+
+              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-md bg-sand">
+                <img
+                  src="IMG_20240429_203051.jpg"
+                  alt="Us smiling together"
+                  class="w-full h-full object-cover object-center"
+                />
+                <div class="shimmer-overlay" aria-hidden="true"></div>
+              </div>
+
+              <div class="pt-3.5 text-center space-y-0.5">
+                <p class="font-hand text-xl sm:text-2xl font-semibold text-ink tracking-wide">
+                  Always in your corner 🤍
+                </p>
+                <p class="text-[11px] uppercase tracking-widest text-muted">
+                  No matter what happens
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Letter Body -->
+          <div class="md:col-span-7 space-y-4 text-sm sm:text-base text-ink/90 leading-relaxed">
+            <p>
+              I made this little space for you because I see how much you carry every single day—and how quietly strong you are even when you’re exhausted.
+            </p>
+            <p>
+              Raising two kids on your own while dealing with life’s heavy worries and people who only show up halfway isn’t easy. Whenever you start feeling overwhelmed or questioning your worth because of someone else’s inconsistency, remember two simple words: <strong class="font-semibold text-terracotta-600">Let them.</strong>
+            </p>
+            <p>
+              Let people choose their level of effort. Let mixed signals be your answer. And then say, <strong class="font-semibold text-sage-700">“Let me”</strong>—let me protect my peace, celebrate everything I’m doing for my kids, and remember that I deserve real, steady love and support.
+            </p>
+            <p class="font-serif italic text-ink pt-1 text-base sm:text-lg">
+              You are never truly doing life alone. I’m always cheering for you.
+            </p>
+
+            <!-- Interactive Pressed Wax Seal Stamp -->
+            <div class="pt-4 flex items-center justify-between border-t border-stone-200/70">
+              <span class="font-hand text-xl text-muted">With love & gratitude always</span>
+              <button
+                onclick="pressWaxSeal(event)"
+                title="Tap the seal"
+                class="wax-seal w-14 h-14 rounded-full flex flex-col items-center justify-center text-white active:scale-90 transition-transform cursor-pointer select-none border-2 border-terracotta-100/40"
+              >
+                <span class="text-[9px] uppercase tracking-widest opacity-85 leading-none">FOR</span>
+                <span class="font-serif italic text-sm font-semibold leading-tight">Cherry</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="text-center text-xs text-muted pb-2">
+        Made with care for Cherry • Remember: <em>Let Them. Let Me.</em>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Safe-Area 4-Tab Navigation Bar -->
+  <nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-cream/95 backdrop-blur-lg border-t border-stone-200/80 mobile-bottom-nav px-2 pt-1.5 shadow-[0_-4px_20px_rgba(44,40,37,0.05)]">
+    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+      <button data-nav="peace" onclick="navigateTo('peace')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-muted transition-all">
+        <span class="text-lg leading-none mb-1">🌿</span>
+        <span class="text-[11px] font-medium tracking-tight">Peace</span>
+      </button>
+      <button data-nav="letthem" onclick="navigateTo('letthem')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-muted transition-all">
+        <span class="text-lg leading-none mb-1">🔄</span>
+        <span class="text-[11px] font-medium tracking-tight">Let Them</span>
+      </button>
+      <button data-nav="worrybox" onclick="navigateTo('worrybox')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-muted transition-all">
+        <span class="text-lg leading-none mb-1">🍃</span>
+        <span class="text-[11px] font-medium tracking-tight">Worry Box</span>
+      </button>
+      <button data-nav="letter" onclick="navigateTo('letter')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-muted transition-all">
+        <span class="text-lg leading-none mb-1">💌</span>
+        <span class="text-[11px] font-medium tracking-tight">For You</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // --- Interactive Particle Celebration Engine ---
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let particles = [];
+    let animFrameId = null;
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFxCanvas);
+    resizeFxCanvas();
+
+    function spawnParticles(x, y, mode = 'petals', count = 26) {
+      const palettes = {
+        petals: ['#D47B5E', '#E5A98C', '#648368', '#A3BFA6', '#E6C27A'],
+        sparkles: ['#E6C27A', '#D47B5E', '#FFFFFF', '#A3BFA6'],
+        embers: ['#E6C27A', '#D47B5E', '#F3D8A8', '#C26649']
+      };
+      const colors = palettes[mode] || palettes.petals;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const speed = mode === 'embers' ? (1.2 + Math.random() * 2.5) : (2 + Math.random() * 4.5);
+        particles.push({
+          x,
+          y,
+          vx: mode === 'embers' ? (Math.random() - 0.5) * 2.4 : Math.cos(angle) * speed,
+          vy: mode === 'embers' ? -(1.8 + Math.random() * 3.4) : Math.sin(angle) * speed - 1.5,
+          size: mode === 'sparkles' ? (3 + Math.random() * 3.5) : (4 + Math.random() * 5),
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          decay: 0.014 + Math.random() * 0.012,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.14,
+          mode
+        });
+      }
+
+      if (!animFrameId) {
+        animateParticles();
+      }
+    }
+
+    function animateParticles() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      particles = particles.filter(p => p.alpha > 0.02);
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.mode !== 'embers') {
+          p.vy += 0.09; // gentle gravity
+        }
+        p.vx *= 0.985;
+        p.rotation += p.vRot;
+        p.alpha -= p.decay;
+
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, p.alpha);
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rotation);
+        fxCtx.fillStyle = p.color;
+
+        if (p.mode === 'petals') {
+          fxCtx.beginPath();
+          fxCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          fxCtx.fill();
+        } else if (p.mode === 'sparkles') {
+          // 4-point star
+          fxCtx.beginPath();
+          for (let i = 0; i < 4; i++) {
+            fxCtx.rotate(Math.PI / 2);
+            fxCtx.lineTo(0, -p.size);
+            fxCtx.lineTo(p.size * 0.28, -p.size * 0.28);
+          }
+          fxCtx.closePath();
+          fxCtx.fill();
+        } else {
+          // glowing ember orb
+          fxCtx.beginPath();
+          fxCtx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.restore();
+      });
+
+      if (particles.length > 0) {
+        animFrameId = requestAnimationFrame(animateParticles);
+      } else {
+        animFrameId = null;
+      }
+    }
+
+    function triggerFxFromEvent(e, mode = 'petals', count = 24) {
+      let x = window.innerWidth / 2;
+      let y = window.innerHeight * 0.42;
+      if (e && e.currentTarget) {
+        const rect = e.currentTarget.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      } else if (e && typeof e.clientX === 'number') {
+        x = e.clientX;
+        y = e.clientY;
+      }
+      spawnParticles(x, y, mode, count);
+    }
+
+    // --- 4-Page Single-Page Navigation ---
+    const pages = ['peace', 'letthem', 'worrybox', 'letter'];
+    const pageLabels = {
+      peace: "Today's Peace",
+      letthem: 'Let Them / Let Me',
+      worrybox: 'Worry Box',
+      letter: 'For You'
+    };
+
+    function navigateTo(pageId) {
+      if (!pages.includes(pageId)) pageId = 'peace';
+
+      // Toggle visible section
+      pages.forEach(id => {
+        const el = document.getElementById(`page-${id}`);
+        if (id === pageId) {
+          el.classList.remove('hidden');
+          el.classList.remove('page-view');
+          void el.offsetWidth;
+          el.classList.add('page-view');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      // Update mobile header badge
+      const badge = document.getElementById('mobilePageBadge');
+      if (badge) badge.textContent = pageLabels[pageId];
+
+      // Update Desktop Top Pill Buttons
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('bg-ink', 'text-white', 'shadow-xs');
+          btn.classList.remove('text-muted', 'hover:text-ink');
+        } else {
+          btn.classList.remove('bg-ink', 'text-white', 'shadow-xs');
+          btn.classList.add('text-muted', 'hover:text-ink');
+        }
+      });
+
+      // Update Mobile Bottom Tab Buttons
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('bg-terracotta-50', 'text-terracotta-600', 'font-semibold');
+          btn.classList.remove('text-muted');
+        } else {
+          btn.classList.remove('bg-terracotta-50', 'text-terracotta-600', 'font-semibold');
+          btn.classList.add('text-muted');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- Page 1: Zero-Guilt Permission Slip Jar ---
+    const permissionSlips = [
+      {
+        category: "Zero-Guilt Reminder",
+        text: "“I am allowed to leave the dishes in the sink tonight and choose rest over perfection.”",
+        subtext: "Your kids need a rested, peaceful mama far more than a spotless kitchen."
+      },
+      {
+        category: "Emotional Boundary",
+        text: "“I am allowed to stop chasing clarity from someone who keeps giving me mixed signals.”",
+        subtext: "When someone is inconsistent, their inconsistency IS the answer. Step back and save your energy."
+      },
+      {
+        category: "Solo Mom Grace",
+        text: "“I am allowed to serve an easy, low-effort dinner tonight and call it a complete win.”",
+        subtext: "Fed, loved, and safe is more than enough. You don’t have to do everything from scratch."
+      },
+      {
+        category: "Energy Protection",
+        text: "“I am allowed to let people show up how they choose—without begging them to care more.”",
+        subtext: "Let them do what they want. Let me invest my heart where it’s actually appreciated."
+      },
+      {
+        category: "Quiet Pause",
+        text: "“I am allowed to take 15 quiet minutes just for myself without explaining why to anyone.”",
+        subtext: "Pouring into yourself isn’t selfish—it’s how you stay standing for the people who count on you."
+      },
+      {
+        category: "Self-Compassion",
+        text: "“I am allowed to be proud of surviving hard days, even if nobody else saw how much it took.”",
+        subtext: "You have carried two kids through seasons that would have broken other people. Give yourself credit."
+      }
+    ];
+
+    let currentSlipIdx = 0;
+    let slipClaimed = false;
+    let claimedCount = parseInt(localStorage.getItem('cherry_claimed_graces') || '0', 10);
+
+    function updateClaimedBadge() {
+      document.getElementById('claimedCountBadge').textContent =
+        `${claimedCount} ${claimedCount === 1 ? 'grace' : 'graces'} claimed today`;
+    }
+
+    function claimPermissionSlip(e) {
+      if (slipClaimed) return;
+      slipClaimed = true;
+      claimedCount += 1;
+      localStorage.setItem('cherry_claimed_graces', claimedCount.toString());
+      updateClaimedBadge();
+
+      triggerFxFromEvent(e, 'petals', 28);
+
+      const btn = document.getElementById('claimSlipBtn');
+      const label = document.getElementById('claimBtnLabel');
+      btn.classList.remove('from-sage-700', 'to-sage-800');
+      btn.classList.add('bg-terracotta-500');
+      label.textContent = 'Accepted & Claimed 🤍';
+    }
+
+    function drawNewSlip(e) {
+      currentSlipIdx = (currentSlipIdx + 1) % permissionSlips.length;
+      const slip = permissionSlips[currentSlipIdx];
+      const box = document.getElementById('permissionSlipBox');
+
+      if (e) triggerFxFromEvent(e, 'sparkles', 14);
+
+      box.classList.remove('slip-animate');
+      void box.offsetWidth;
+      document.getElementById('slipCategory').textContent = slip.category;
+      document.getElementById('slipText').textContent = slip.text;
+      document.getElementById('slipSubtext').textContent = slip.subtext;
+      box.classList.add('slip-animate');
+
+      slipClaimed = false;
+      const btn = document.getElementById('claimSlipBtn');
+      const label = document.getElementById('claimBtnLabel');
+      btn.classList.remove('bg-terracotta-500');
+      btn.classList.add('from-sage-700', 'to-sage-800');
+      label.textContent = 'I Accept This Permission';
+    }
+
+    // --- Page 1: Mood Check-In ---
+    const moodMessages = {
+      overwhelmed: "<strong>Take a breath, Cherry.</strong> Carrying everything on your own for two kids is real work. You don’t have to solve the whole month tonight—just pick <em>one</em> small thing to handle today, and give yourself permission to let the rest wait until tomorrow.",
+      confused: "<strong>Your peace is too expensive for maybe.</strong> When someone is hot-and-cold or inconsistent, stop trying to decode their reasons. Say <em>“Let them”</em>—let them show you who they are—and let yourself choose steady peace over constant guessing.",
+      proud: "<strong>Look at what you’re doing every single day.</strong> You are showing up for your two kids, keeping a roof and love over their heads, and building a life through sheer resilience. Even on the days you feel tired, you are doing better than you think."
+    };
+
+    function selectMood(mood, btnEl, e) {
+      document.querySelectorAll('.mood-btn').forEach(b => {
+        b.classList.remove('ring-2', 'ring-terracotta-400', 'bg-white');
+      });
+      btnEl.classList.add('ring-2', 'ring-terracotta-400', 'bg-white');
+
+      triggerFxFromEvent(e, 'sparkles', 16);
+
+      const responseBox = document.getElementById('moodResponse');
+      responseBox.innerHTML = moodMessages[mood];
+      responseBox.classList.remove('hidden');
+    }
+
+    // --- Page 2: Let Them / Let Me Flip Cards ---
+    const cardsData = [
+      {
+        category: 'people',
+        tag: 'People & Effort',
+        letThem: 'Let people choose not to help, check in, or carry their share of the weight.',
+        letMe: 'Let me stop begging for support that isn’t freely given, and save my energy for building a life my kids and I can always count on.'
+      },
+      {
+        category: 'love',
+        tag: 'Love & Mixed Signals',
+        letThem: 'Let someone be hot-and-cold, pull away, or give half-hearted effort whenever things get real.',
+        letMe: 'Let me believe their consistency instead of their excuses—and remember that I deserve someone who chooses me clearly, not occasionally.'
+      },
+      {
+        category: 'motherhood',
+        tag: 'Motherhood & Guilt',
+        letThem: 'Let the house stay a little messy or plans go imperfectly when I’m running on empty.',
+        letMe: 'Let me give myself the same grace I’d give my best friend. My kids don’t need a superhuman; they just need me.'
+      },
+      {
+        category: 'people',
+        tag: 'People & Effort',
+        letThem: 'Let people judge from the sidelines when they have no idea what it takes to walk in my shoes.',
+        letMe: 'Let me stay proud of how far I’ve come. Opinions don’t pay the bills or raise my kids—my strength does.'
+      },
+      {
+        category: 'love',
+        tag: 'Love & Mixed Signals',
+        letThem: 'Let someone walk away or stay undecided if they aren’t ready for real commitment.',
+        letMe: 'Let me keep my standards high and my heart protected. Being peaceful on my own is far better than feeling lonely with someone.'
+      },
+      {
+        category: 'motherhood',
+        tag: 'Motherhood & Guilt',
+        letThem: 'Let the big worries about next month wait until tomorrow morning so I can rest tonight.',
+        letMe: 'Let me celebrate one small win from today—and trust that I have survived 100% of my hardest days so far.'
+      }
+    ];
+
+    function renderCards(filter = 'all') {
+      const grid = document.getElementById('cardsGrid');
+      const filtered = filter === 'all' ? cardsData : cardsData.filter(c => c.category === filter);
+
+      grid.innerHTML = filtered.map((card) => `
+        <div onclick="flipCard(this, event)" class="flip-card perspective h-64 sm:h-64 cursor-pointer select-none group active:scale-[0.99] transition-transform">
+          <div class="flip-card-inner">
+            <!-- Front: LET THEM -->
+            <div class="flip-card-front bg-white/95 border border-stone-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between group-hover:border-terracotta-400/60 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-terracotta-500 bg-terracotta-50 px-3 py-1 rounded-full">
+                  Let Them
+                </span>
+                <span class="text-xs text-muted">${card.tag}</span>
+              </div>
+              <p class="font-serif text-lg sm:text-xl text-ink leading-snug my-auto py-2">
+                “${card.letThem}”
+              </p>
+              <div class="text-xs font-medium text-terracotta-600 flex items-center justify-end gap-1">
+                <span>Tap to reclaim your peace</span>
+                <span>↻</span>
+              </div>
+            </div>
+
+            <!-- Back: LET ME -->
+            <div class="flip-card-back bg-gradient-to-br from-sage-700 to-sage-800 text-white p-5 sm:p-6 shadow-md flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-sage-100 bg-white/15 px-3 py-1 rounded-full">
+                  Let Me
+                </span>
+                <span class="text-xs text-sage-200">Your Power</span>
+              </div>
+              <p class="font-serif text-lg sm:text-xl text-white leading-snug my-auto py-2">
+                “${card.letMe}”
+              </p>
+              <div class="text-xs text-sage-200 flex items-center justify-end gap-1">
+                <span>Tap to flip back</span>
+                <span>↺</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function flipCard(el, e) {
+      el.classList.toggle('flipped');
+      triggerFxFromEvent(e, 'sparkles', 16);
+    }
+
+    function filterCards(category, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-ink', 'text-white');
+        btn.classList.add('bg-white', 'border', 'border-stone-200', 'text-muted');
+      });
+      btnEl.classList.remove('bg-white', 'border', 'border-stone-200', 'text-muted');
+      btnEl.classList.add('bg-ink', 'text-white');
+      renderCards(category);
+    }
+
+    // --- Page 3: Worry Box Dissolve ---
+    function releaseWorry(e) {
+      const textarea = document.getElementById('worryText');
+      const inputArea = document.getElementById('worryInputArea');
+      const confirmation = document.getElementById('releasedConfirmation');
+
+      if (!textarea.value.trim()) {
+        textarea.focus();
+        textarea.classList.add('ring-2', 'ring-terracotta-400');
+        setTimeout(() => textarea.classList.remove('ring-2', 'ring-terracotta-400'), 1000);
+        return;
+      }
+
+      const rect = textarea.getBoundingClientRect();
+      for (let i = 0; i < 4; i++) {
+        const rx = rect.left + rect.width * (0.2 + i * 0.2);
+        const ry = rect.top + rect.height * 0.5;
+        spawnParticles(rx, ry, 'embers', 11);
+      }
+
+      inputArea.classList.add('dissolving');
+      setTimeout(() => {
+        textarea.value = '';
+        inputArea.classList.add('hidden');
+        inputArea.classList.remove('dissolving');
+        confirmation.classList.remove('hidden');
+      }, 880);
+    }
+
+    function resetWorryBox() {
+      document.getElementById('releasedConfirmation').classList.add('hidden');
+      document.getElementById('worryInputArea').classList.remove('hidden');
+    }
+
+    // --- Page 3: Pocket Truths Deck ---
+    const pocketTruths = [
+      "“If someone wants to be in your life, they will make the effort. When they don’t, let them—and believe what their actions are showing you.”",
+      "“You don’t have to chase, convince, or beg anyone to treat you right. Let them show you who they are, and let yourself walk toward peace.”",
+      "“Raising two kids takes fierce courage. Even on the days you feel tired, your kids see a mama who never gives up on them.”",
+      "“Mixed signals are a clear ‘no’ to your peace of mind. You deserve steady, reliable love—not breadcrumbs.”",
+      "“You are allowed to rest without guilt. Setting down heavy worries for an hour doesn’t mean you’re quitting—it means you’re human.”",
+      "“Stop shrinking your standards to keep inconsistent people comfortable. Let them go if they can’t meet you with genuine care.”"
+    ];
+    let currentTruthIdx = 0;
+
+    function nextTruth(e) {
+      const card = document.getElementById('truthCard');
+      const quoteEl = document.getElementById('truthQuote');
+      triggerFxFromEvent(e, 'sparkles', 14);
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(6px)';
+
+      setTimeout(() => {
+        currentTruthIdx = (currentTruthIdx + 1) % pocketTruths.length;
+        quoteEl.textContent = pocketTruths[currentTruthIdx];
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, 220);
+    }
+
+    // --- Page 4: Wax Seal Celebration ---
+    function pressWaxSeal(e) {
+      triggerFxFromEvent(e, 'petals', 32);
+    }
+
+    // --- Initialize ---
+    updateClaimedBadge();
+    renderCards();
+    navigateTo('peace');
+  </script>
+</body>
+</html>
